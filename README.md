@@ -8,6 +8,12 @@ Async HTTP stress testing and benchmarking tool written in Nim.
 nimble build -d:release
 ```
 
+add `-d:ssl` to enable https requests
+
+```bash
+nimble build -d:release -d:ssl
+```
+
 ## Test
 
 ```bash
@@ -44,26 +50,9 @@ demon -m POST \
 demon -n 1000 -c 100 -t 3000 -v http://localhost:9926/health
 ```
 
-## Structure
+## Credit
 
-```
-demon/
-├── demon.nimble
-├── src/
-│   ├── demon.nim
-│   ├── core/
-│   │   ├── Types.nim
-│   │   ├── Config.nim
-│   │   ├── HttpClient.nim
-│   │   ├── Engine.nim
-│   │   └── Stats.nim
-│   ├── cli/
-│   │   ├── ArgParser.nim
-│   │   └── Printer.nim
-│   └── utils/
-│       ├── Ansi.nim
-│       └── Format.nim
-└── tests/
-    ├── TestConfig.nim
-    └── TestStats.nim
-```
+- **Author:** [MatrixTM26](https://github.com/MatrixTM26)
+- **License:** [AGPL-V3](./LICENSE)
+
+<p align="center">Copyright &copy;2023-2026 MatrixTM26 &middot; All Rights Reserved</p>
