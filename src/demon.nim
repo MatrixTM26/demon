@@ -5,7 +5,7 @@ import
   cli/ArgParser,
   cli/Printer,
   utils/Ansi,
-  std/os
+  std/[os, strformat]
 
 when isMainModule:
   PrintBanner()

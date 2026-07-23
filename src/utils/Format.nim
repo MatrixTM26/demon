@@ -1,4 +1,4 @@
-import std/[strformat, math]
+import std/[strformat, strutils, math]
 
 proc FmtMs*(Ms: float): string =
   if Ms < 1.0        : &"{Ms * 1000.0:.2f}us"

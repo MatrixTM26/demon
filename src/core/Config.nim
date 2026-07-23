@@ -1,4 +1,4 @@
-import Types
+import Types, std/strutils
 
 proc DefaultConfig*(): DemonConfig =
   DemonConfig(
