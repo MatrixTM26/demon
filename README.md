@@ -1,4 +1,4 @@
-# NimStrike
+# Demon
 
 Async HTTP stress testing and benchmarking tool written in Nim.
 
@@ -8,7 +8,7 @@ Async HTTP stress testing and benchmarking tool written in Nim.
 nimble build -d:release
 ```
 
-## Run Tests
+## Test
 
 ```bash
 nimble test
@@ -17,81 +17,52 @@ nimble test
 ## Usage
 
 ```
-nimstrike [options] <url>
+demon [options] <url>
 
 OPTIONS
-  -m, --method <method>     HTTP method: GET POST PUT DELETE HEAD  [GET]
-  -n, --requests <n>        Total number of requests               [100]
-  -c, --threads <n>         Concurrent threads                     [10]
-  -t, --timeout <ms>        Timeout per request in ms              [5000]
-  -b, --body <data>         Request body (for POST/PUT)
-  -H, --header <K:V>        Add custom header (repeatable)
-  -v, --verbose             Show per-request details
-      --no-keepalive        Disable keep-alive
-  -h, --help                Show this help
+    -m  --method    GET POST PUT DELETE HEAD   [GET]
+    -n  --requests  total requests             [100]
+    -c  --threads   concurrent threads         [10]
+    -t  --timeout   timeout per request ms     [5000]
+    -b  --body      request body
+    -H  --header    Key:Value (repeatable)
+    -v  --verbose   per-request log
+        --no-ka     disable keep-alive
+    -h  --help      show this help
 ```
 
 ## Examples
 
 ```bash
-nimstrike -n 500 -c 50 https://example.com
+demon -n 500 -c 50 https://example.com
 
-nimstrike -m POST \
-  -b '{"user":"test"}' \
-  -H "Content-Type:application/json" \
-  http://tomcat7war.duckdns.org:9926/api/login
+demon -m POST \
+    -b '{"user":"test"}' \
+    -H "Content-Type:application/json" \
+    http://tomcat7war.duckdns.org:9926/api/login
 
-nimstrike -n 1000 -c 100 -t 3000 -v http://localhost:9926/health
+demon -n 1000 -c 100 -t 3000 -v http://localhost:9926/health
 ```
 
-## Output
+## Structure
 
 ```
-  STRIKE REPORT
-  ─────────────────────────────────────────
-  Total            1000
-  Successful       998 (99.8%)
-  Failed           2
-
-  Throughput       312.4 req/s
-  Data Recv        4.2MB
-  Duration         3.20s
-
-  LATENCY
-  ─────────────────────────────────────────
-  Min              12.30ms
-  Avg              31.80ms
-  Max              420.10ms
-  p50              28.40ms
-  p90              68.20ms
-  p99              198.60ms
-
-  STATUS CODES
-  ─────────────────────────────────────────
-  200              998
-  500              2
-```
-
-## Project Structure
-
-```
-NimStrike/
-├── NimStrike.nimble
-├── README.md
+demon/
+├── demon.nimble
 ├── src/
-│   ├── nimstrike.nim        # Entry point
+│   ├── demon.nim
 │   ├── core/
-│   │   ├── Types.nim        # Domain types
-│   │   ├── Config.nim       # Config builder & validation
-│   │   ├── HttpClient.nim   # Async request executor
-│   │   ├── Engine.nim       # Strike runner
-│   │   └── Stats.nim        # Result aggregation
+│   │   ├── Types.nim
+│   │   ├── Config.nim
+│   │   ├── HttpClient.nim
+│   │   ├── Engine.nim
+│   │   └── Stats.nim
 │   ├── cli/
-│   │   ├── ArgParser.nim    # CLI argument parsing
-│   │   └── Printer.nim      # Terminal output
+│   │   ├── ArgParser.nim
+│   │   └── Printer.nim
 │   └── utils/
-│       ├── Ansi.nim         # Terminal colors
-│       └── Format.nim       # Number/unit formatting
+│       ├── Ansi.nim
+│       └── Format.nim
 └── tests/
     ├── TestConfig.nim
     └── TestStats.nim

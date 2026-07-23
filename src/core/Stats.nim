@@ -1,11 +1,10 @@
 import Types, std/[algorithm, math, tables]
 
-proc BuildReport*(Results: seq[RequestResult]; ElapsedSec: float): StrikeReport =
+proc BuildReport*(Results: seq[RequestResult]; ElapsedSec: float): DemonReport =
   var
-    Report      = StrikeReport()
-    Latencies   = newSeq[float]()
-    CodeCount   = initTable[int, int]()
-    TotalBytes  = 0
+    Report    = DemonReport()
+    Latencies = newSeq[float]()
+    CodeCount = initTable[int, int]()
 
   Report.TotalRequests = Results.len
   Report.ElapsedSec    = ElapsedSec
@@ -14,22 +13,19 @@ proc BuildReport*(Results: seq[RequestResult]; ElapsedSec: float): StrikeReport 
     if R.Success:
       inc Report.Successful
       Latencies.add(R.Latency)
-      TotalBytes += R.BytesRecv
+      Report.TotalBytes += R.BytesRecv
     else:
       inc Report.Failed
 
     let Code = if R.StatusCode == 0: 0 else: R.StatusCode
     CodeCount[Code] = CodeCount.getOrDefault(Code, 0) + 1
 
-  Report.TotalBytes = TotalBytes
-
   if Latencies.len > 0:
     Latencies.sort()
     Report.MinLatency = Latencies[0]
     Report.MaxLatency = Latencies[^1]
     var Sum = 0.0
-    for L in Latencies:
-      Sum += L
+    for L in Latencies: Sum += L
     Report.AvgLatency = Sum / float(Latencies.len)
 
   if ElapsedSec > 0.0:
@@ -44,10 +40,8 @@ proc BuildReport*(Results: seq[RequestResult]; ElapsedSec: float): StrikeReport 
 proc Percentile*(Results: seq[RequestResult]; P: float): float =
   var Latencies = newSeq[float]()
   for R in Results:
-    if R.Success:
-      Latencies.add(R.Latency)
-  if Latencies.len == 0:
-    return 0.0
+    if R.Success: Latencies.add(R.Latency)
+  if Latencies.len == 0: return 0.0
   Latencies.sort()
   let Idx = int(ceil(P / 100.0 * float(Latencies.len))) - 1
   Latencies[max(0, min(Idx, Latencies.len - 1))]

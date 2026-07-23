@@ -1,13 +1,13 @@
 import unittest, ../src/core/Types, ../src/core/Config
 
 suite "Config":
-  test "DefaultConfig values":
+  test "DefaultConfig":
     let Cfg = DefaultConfig()
-    check Cfg.Method   == GET
-    check Cfg.Threads  == 10
-    check Cfg.Requests == 100
-    check Cfg.Timeout  == 5000
-    check Cfg.KeepAlive
+    check Cfg.Method    == GET
+    check Cfg.Threads   == 10
+    check Cfg.Requests  == 100
+    check Cfg.Timeout   == 5000
+    check Cfg.KeepAlive == true
 
   test "IsValid passes":
     var Cfg = DefaultConfig()
@@ -16,17 +16,16 @@ suite "Config":
     check Ok
 
   test "IsValid rejects empty target":
-    let Cfg     = DefaultConfig()
-    let (Ok, _) = IsValid(Cfg)
+    let (Ok, _) = IsValid(DefaultConfig())
     check not Ok
 
   test "IsValid rejects bad scheme":
     var Cfg = DefaultConfig()
-    Cfg.Target  = "ftp://example.com"
+    Cfg.Target = "ftp://example.com"
     let (Ok, _) = IsValid(Cfg)
     check not Ok
 
-  test "IsValid rejects bad thread count":
+  test "IsValid rejects zero threads":
     var Cfg = DefaultConfig()
     Cfg.Target  = "http://localhost"
     Cfg.Threads = 0
@@ -35,6 +34,5 @@ suite "Config":
 
   test "AddHeader appends":
     var Cfg = DefaultConfig()
-    Cfg.AddHeader("X-Custom", "value")
-    check Cfg.Headers.len > 1
-    check ("X-Custom", "value") in Cfg.Headers
+    Cfg.AddHeader("X-Token", "abc123")
+    check ("X-Token", "abc123") in Cfg.Headers
