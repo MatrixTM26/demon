@@ -1,5 +1,5 @@
 version     = "1.0.0"
-author      = "0xTM7"
+author      = "MatrixTM26"
 description = "Async HTTP stress testing and benchmarking tool"
 license     = "MIT"
 srcDir      = "src"
