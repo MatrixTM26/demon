@@ -57,6 +57,6 @@ demon -n 1000 -c 100 -t 3000 -v http://localhost:9926/health
 
 ## Contact
 
-[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
+[CONTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
 
 <p align="center">Copyright &copy;2023-2026 MatrixTM26 &middot; All Rights Reserved</p>
